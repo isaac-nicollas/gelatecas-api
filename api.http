@@ -1,0 +1,93 @@
+# Requisições de teste da API (extensão "REST Client" do VS Code).
+# Passos: npm run db:setup -> npm run db:seed -> npm run dev -> execute o login e copie o token.
+
+@baseUrl = http://localhost:3000/api
+@token = COLE_AQUI_O_TOKEN_DO_LOGIN
+@livroId = 1
+
+### Testar se a API está no ar
+GET {{baseUrl}}/saude
+
+### Cadastrar usuário
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "nome": "Maria Souza",
+  "email": "maria@ifma.edu.br",
+  "senha": "123456",
+  "tipo_vinculo": "aluno",
+  "telefone": "(99) 99999-0000"
+}
+
+### Login (usuário criado pelo seed)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "aluno@ifma.edu.br",
+  "senha": "123456"
+}
+
+### Listar categorias
+GET {{baseUrl}}/categorias
+Authorization: Bearer {{token}}
+
+### Listar livros disponíveis (com busca e filtros opcionais)
+GET {{baseUrl}}/livros?busca=casmurro&categoria_id=3&tipo=troca
+Authorization: Bearer {{token}}
+
+### Listar todos os livros disponíveis
+GET {{baseUrl}}/livros
+Authorization: Bearer {{token}}
+
+### Detalhes de um livro
+GET {{baseUrl}}/livros/{{livroId}}
+Authorization: Bearer {{token}}
+
+### Meus livros
+GET {{baseUrl}}/meus-livros
+Authorization: Bearer {{token}}
+
+### Cadastrar livro
+POST {{baseUrl}}/livros
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titulo": "Redes de Computadores",
+  "autor": "Andrew Tanenbaum",
+  "descricao": "Livro em bom estado.",
+  "categoria_id": 2,
+  "condicao": "bom",
+  "tipo": "troca",
+  "local_retirada": "Biblioteca do campus"
+}
+
+### Editar livro (somente o dono)
+PUT {{baseUrl}}/livros/{{livroId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titulo": "Redes de Computadores (2ª edição)",
+  "autor": "Andrew Tanenbaum",
+  "descricao": "Livro em bom estado.",
+  "categoria_id": 2,
+  "condicao": "bom",
+  "tipo": "troca",
+  "local_retirada": "Biblioteca do campus"
+}
+
+### Marcar como indisponível (doado/trocado) - somente o dono
+PATCH {{baseUrl}}/livros/{{livroId}}/status
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "indisponivel"
+}
+
+### Excluir livro (somente o dono)
+DELETE {{baseUrl}}/livros/{{livroId}}
+Authorization: Bearer {{token}}
