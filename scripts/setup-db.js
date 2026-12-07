@@ -1,5 +1,4 @@
-// Arquivo: scripts/setup-db.js
-// Cria as tabelas executando o database/schema.sql. Uso: npm run db:setup
+
 import { readFile } from 'node:fs/promises';
 import { pool } from '../src/config/db.js';
 

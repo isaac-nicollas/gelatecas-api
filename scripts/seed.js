@@ -1,12 +1,11 @@
-// Arquivo: scripts/seed.js
-// Cria um usuário e alguns livros de exemplo para testar/demonstrar. Uso: npm run db:seed
+
 import bcrypt from 'bcryptjs';
 import { pool } from '../src/config/db.js';
 
 try {
   const senhaHash = await bcrypt.hash('123456', 10);
 
-  // Usuário de exemplo (login: aluno@ifma.edu.br / senha: 123456)
+  
   const { rows } = await pool.query(
     `INSERT INTO usuarios (nome, email, senha_hash, tipo_vinculo, telefone)
      VALUES ('Aluno Exemplo', 'aluno@ifma.edu.br', $1, 'aluno', '(99) 99999-0000')

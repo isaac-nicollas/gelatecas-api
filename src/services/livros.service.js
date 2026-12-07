@@ -1,5 +1,4 @@
-// Arquivo: src/services/livros.service.js
-// Regras de negócio dos livros.
+
 import * as livroModel from '../models/livro.model.js';
 import * as categoriaModel from '../models/categoria.model.js';
 import { AppError } from '../utils/AppError.js';
@@ -18,7 +17,6 @@ export async function buscar(id) {
   return livro;
 }
 
-// Busca o livro e garante que ele pertence ao usuário logado (RN03: só o dono altera).
 async function buscarComoDono(id, usuarioId) {
   const livro = await buscar(id);
   if (livro.dono.id !== usuarioId) {

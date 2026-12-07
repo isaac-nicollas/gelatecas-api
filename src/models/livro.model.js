@@ -1,8 +1,6 @@
-// Arquivo: src/models/livro.model.js
-// Consultas SQL da tabela livros (com JOIN em categorias e usuarios).
+
 import { consultar } from '../config/db.js';
 
-// Consulta base reaproveitada: traz o livro junto com o nome da categoria e do dono.
 const SELECT_RESUMO = `
   SELECT l.id, l.titulo, l.autor, l.condicao, l.tipo, l.status, l.local_retirada, l.criado_em,
          c.id AS categoria_id, c.nome AS categoria_nome,
@@ -11,7 +9,6 @@ const SELECT_RESUMO = `
   JOIN categorias c ON c.id = l.categoria_id
   JOIN usuarios u ON u.id = l.usuario_id`;
 
-// Transforma a linha "plana" do banco no objeto aninhado que a API devolve.
 function formatarResumo(linha) {
   return {
     id: linha.id,
@@ -27,13 +24,11 @@ function formatarResumo(linha) {
   };
 }
 
-// Escapa os caracteres especiais do LIKE (% e _) para a busca tratá-los como texto comum.
 function escaparLike(texto) {
   return texto.replace(/[\\%_]/g, '\\$&');
 }
 
-// Lista só os livros disponíveis, com busca e filtros opcionais.
-// Cada filtro é ignorado quando vem como NULL ("$n IS NULL OR ...").
+
 export async function listarDisponiveis({ busca, categoria_id, tipo }) {
   const { rows } = await consultar(
     `${SELECT_RESUMO}
@@ -47,7 +42,6 @@ export async function listarDisponiveis({ busca, categoria_id, tipo }) {
   return rows.map(formatarResumo);
 }
 
-// Lista todos os livros de um usuário (disponíveis e indisponíveis).
 export async function listarPorUsuario(usuarioId) {
   const { rows } = await consultar(
     `${SELECT_RESUMO} WHERE l.usuario_id = $1 ORDER BY l.criado_em DESC`,
@@ -56,7 +50,6 @@ export async function listarPorUsuario(usuarioId) {
   return rows.map(formatarResumo);
 }
 
-// Detalhe completo: inclui a descrição e o contato do dono.
 export async function buscarPorId(id) {
   const { rows } = await consultar(
     `SELECT l.id, l.titulo, l.autor, l.descricao, l.condicao, l.tipo, l.status,
@@ -85,7 +78,6 @@ export async function buscarPorId(id) {
   };
 }
 
-// Insere o livro e devolve só o id gerado pelo banco.
 export async function criar(usuarioId, dados) {
   const { rows } = await consultar(
     `INSERT INTO livros (titulo, autor, descricao, condicao, tipo, local_retirada, usuario_id, categoria_id)

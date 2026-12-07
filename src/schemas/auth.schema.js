@@ -1,5 +1,4 @@
-// Arquivo: src/schemas/auth.schema.js
-// Regras de validação (zod) dos dados de cadastro e login.
+
 import { z } from 'zod';
 
 export const cadastroSchema = z.object({

@@ -1,5 +1,3 @@
-// Arquivo: src/middlewares/auth.js
-// Protege as rotas: exige o cabeçalho "Authorization: Bearer <token>" com um JWT válido.
 import jwt from 'jsonwebtoken';
 import { AppError } from '../utils/AppError.js';
 
@@ -17,7 +15,6 @@ export function autenticar(req, _res, next) {
     req.usuario = { id: payload.id };
     next();
   } catch {
-    // token adulterado ou expirado
     throw new AppError(401, 'Token inválido ou expirado. Faça login novamente.');
   }
 }

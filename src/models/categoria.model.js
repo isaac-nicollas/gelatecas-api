@@ -1,4 +1,3 @@
-// Arquivo: src/models/categoria.model.js
 import { consultar } from '../config/db.js';
 
 export async function listar() {

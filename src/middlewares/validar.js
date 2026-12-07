@@ -1,6 +1,4 @@
-// Arquivo: src/middlewares/validar.js
-// Fábrica de middleware: valida uma parte da requisição (body, query ou params) com um schema zod.
-// Se estiver válida, guarda o resultado já limpo em req.dados[origem]; se não, responde 400.
+
 import { AppError } from '../utils/AppError.js';
 
 export function validar(schema, origem = 'body') {

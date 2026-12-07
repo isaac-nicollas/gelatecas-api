@@ -1,5 +1,3 @@
-// Arquivo: src/routes/livros.routes.js
-// Rotas de livros: /api/livros/... (todas exigem login)
 import { Router } from 'express';
 import * as livrosController from '../controllers/livros.controller.js';
 import { autenticar } from '../middlewares/auth.js';
@@ -8,7 +6,6 @@ import { filtrosSchema, idSchema, livroSchema, statusSchema } from '../schemas/l
 
 const router = Router();
 
-// Todas as rotas abaixo passam primeiro pela autenticação
 router.use(autenticar);
 
 router.get('/', validar(filtrosSchema, 'query'), livrosController.listar);

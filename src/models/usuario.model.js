@@ -1,8 +1,5 @@
-// Arquivo: src/models/usuario.model.js
-// Camada "model": só conversa com o banco (consultas SQL). Nenhuma regra de negócio aqui.
 import { consultar } from '../config/db.js';
 
-// Colunas que podem ser devolvidas ao cliente (sem a senha)
 const COLUNAS_PUBLICAS = 'id, nome, email, tipo_vinculo, telefone, criado_em';
 
 export async function buscarPorEmail(email) {

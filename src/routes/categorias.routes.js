@@ -1,4 +1,3 @@
-// Arquivo: src/routes/categorias.routes.js
 import { Router } from 'express';
 import * as categoriasController from '../controllers/categorias.controller.js';
 import { autenticar } from '../middlewares/auth.js';

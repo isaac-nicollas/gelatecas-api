@@ -1,5 +1,4 @@
-// Arquivo: src/server.js
-// Ponto de entrada: confere o banco e sobe o servidor HTTP.
+
 import 'dotenv/config';
 import app from './app.js';
 import { testarConexao } from './config/db.js';
@@ -20,7 +19,6 @@ try {
   process.exit(1);
 }
 
-// 0.0.0.0 permite que o celular (na mesma rede Wi-Fi) acesse a API pelo IP do computador
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`API do Gelatecas rodando em http://localhost:${PORT}/api`);
 });
