@@ -16,17 +16,20 @@ try {
   );
   const usuarioId = rows[0].id;
 
-  const { rows: contagem } = await pool.query('SELECT COUNT(*)::int AS total FROM livros WHERE usuario_id = $1', [usuarioId]);
+  const { rows: contagem } = await pool.query(
+    'SELECT COUNT(*)::int AS total FROM livros WHERE usuario_id = $1',
+    [usuarioId],
+  );
 
   if (contagem[0].total === 0) {
     await pool.query(
       `INSERT INTO livros (titulo, autor, descricao, condicao, tipo, local_retirada, usuario_id, categoria_id)
        VALUES
-        ('Introdução à Programação', 'Fulano de Tal', 'Livro em ótimo estado.', 'bom', 'doacao', 'Biblioteca do campus', $1,
+        ('Introdução à Programação', 'Fulano de Tal', 'Livro em ótimo estado.', 'bom', 'doacao', 'Gelateca Azul', $1,
           (SELECT id FROM categorias WHERE nome = 'Técnico')),
-        ('Dom Casmurro', 'Machado de Assis', 'Edição de bolso.', 'regular', 'troca', 'Bloco A', $1,
+        ('Dom Casmurro', 'Machado de Assis', 'Edição de bolso.', 'regular', 'troca', 'Gelateca Vermelha', $1,
           (SELECT id FROM categorias WHERE nome = 'Literário')),
-        ('Matemática Básica', 'Beltrano Silva', NULL, 'novo', 'doacao', 'Sala dos professores', $1,
+        ('Matemática Básica', 'Beltrano Silva', NULL, 'novo', 'doacao', 'Gelateca Branca', $1,
           (SELECT id FROM categorias WHERE nome = 'Didático'))`,
       [usuarioId],
     );
